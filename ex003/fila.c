@@ -7,10 +7,56 @@ struct no{
     struct no* prox;
 };
 
+struct p{
+    No* topo;
+};
+
 struct f{
     No* inicio;
     No* fim;
 };
+
+Pilha* criarPilha(){
+    Pilha* novo = (Pilha*) malloc(sizeof(Pilha));
+
+    if(novo){
+        novo->topo = NULL;
+    }
+
+    return novo;
+}
+
+Pilha* push(Pilha* p, int n){
+    if(p){
+        No* novo = (No*) malloc(sizeof(No));
+
+        if(novo){
+            novo->valor = n;
+            novo->prox = p->topo;
+            p->topo = novo;
+        }
+    }
+
+    return p;
+}
+
+int pop(Pilha* p, int* n){
+    if(p && p->topo){
+        
+        No* r = p->topo;
+        p->topo = r->prox;
+        if(n) *n = r->valor;
+        
+        free(r);
+        return 1;
+    }
+
+    return 0;
+}
+
+int pilhaVazia(Pilha* p){
+    return !(p && p->topo);
+}
 
 Fila* criar(){
     Fila* novo = (Fila*) malloc(sizeof(Fila));
@@ -81,4 +127,28 @@ int filas_iguais(Fila* f1, Fila* f2){
     }
 
     return aux1 == aux2;
+}
+
+Fila* inverter(Fila* f){
+    if(f && f->inicio){
+        Pilha* p = criarPilha();
+        int n;
+        if(p){
+            while(f->inicio){
+                if(desenfileirar(f, &n)){
+                    p = push(p, n);
+                }
+            }
+    
+            while(!pilhaVazia(p)){
+                if(pop(p, &n)){
+                    f = enfileirar(f, n);
+                }
+            }
+    
+            free(p);
+        }
+    }
+
+    return f;
 }
