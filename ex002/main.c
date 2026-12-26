@@ -96,7 +96,7 @@ int igualdade(Fila* f1, Fila* f2){
             }
         }
         
-        if(f1->inicio == NULL && f2->inicio == f1->inicio) return 1;
+        if(f1->inicio == NULL && f2->inicio == f1->inicio)return 1;
     }
     else if(f2 == NULL && f1 == f2) return 1;
     
