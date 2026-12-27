@@ -58,7 +58,7 @@ int pilhaVazia(Pilha* p){
     return !(p && p->topo);
 }
 
-Fila* criar(){
+Fila* criarFila(){
     Fila* novo = (Fila*) malloc(sizeof(Fila));
 
     if(novo){
@@ -151,4 +151,16 @@ Fila* inverter(Fila* f){
     }
 
     return f;
+}
+
+Fila* liberar(Fila* f){
+    if(!f) return NULL;
+
+    while(f->inicio){
+        desenfileirar(f, NULL);
+    }
+
+    free(f);
+
+    return NULL;
 }
